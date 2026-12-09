@@ -80,3 +80,51 @@ generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
 });
 return modelo.startChat();
 }
+function configurarChat() {
+const janela = document.getElementById("lumina-chat");
+const fechar = document.getElementById("lumina-fechar");
+const formulario = document.getElementById("lumina-formulario");
+const campo = document.getElementById("lumina-pergunta");
+const enviar = document.getElementById("lumina-enviar");
+fechar.addEventListener("click", () => {
+janela.hidden = true;
+botao.setAttribute("aria-expanded", "false");
+botao.focus();
+});
+formulario.addEventListener("submit", async (evento) => {
+evento.preventDefault();
+const pergunta = campo.value.trim();
+if (!pergunta || enviar.disabled) return;
+adicionarMensagem(pergunta, "cliente");
+campo.value = "";
+enviar.disabled = true;
+campo.disabled = true;
+const carregando = adicionarMensagem("Digitando...", "assistente");
+try {
+if (!conversa) conversa = await iniciarIA();
+const resultado = await conversa.sendMessage(pergunta);
+const resposta = resultado.response.text();
+carregando.textContent = resposta ||
+"Não consegui gerar uma resposta.";
+} catch (erro) {
+console.error("Erro na Lumina Assistente:", erro);
+carregando.textContent = "Desculpe! Não consegui responder agora. " +
+"Tente novamente em alguns instantes.";
+} finally {
+enviar.disabled = false;
+campo.disabled = false;
+const mensagens = document.getElementById("lumina-mensagens");
+mensagens.scrollTop = mensagens.scrollHeight;
+if (!janela.hidden) campo.focus();
+}
+});
+}
+function adicionarMensagem(texto, tipo) {
+const mensagens = document.getElementById("lumina-mensagens");
+const mensagem = document.createElement("div");
+mensagem.className = `lumina-mensagem ${tipo}`;
+mensagem.textContent = texto;
+mensagens.appendChild(mensagem);
+mensagens.scrollTop = mensagens.scrollHeight;
+return mensagem;
+}
