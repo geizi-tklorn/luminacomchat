@@ -40,3 +40,34 @@ padding: 12px; border-radius: 12px; max-width: 85%;
 font-size: 14px; line-height: 1.5;
 white-space: pre-wrap; overflow-wrap: anywhere;
 }
+#lumina-chat .assistente {
+background: #eee4f2; color: #51365a; align-self: flex-start;
+}
+#lumina-chat .cliente {
+background: #795080; color: white; align-self: flex-end;
+}
+#lumina-chat .lumina-aviso {
+padding: 6px 12px; font-size: 11px;
+color: #666; text-align: center;
+}
+#lumina-formulario {
+display: flex; gap: 8px; padding: 12px;
+background: white; border-top: 1px solid #ddd;
+}
+#lumina-pergunta {
+flex: 1; min-width: 0; padding: 10px;
+border: 1px solid #ccc; border-radius: 10px;
+font-size: 14px; color: #333; background: white;
+}
+#lumina-pergunta:focus { outline: 2px solid #795080; }
+#lumina-enviar {
+background: #795080; color: white; border: none;
+border-radius: 10px; padding: 10px 14px; cursor: pointer;
+}
+#lumina-enviar:disabled { opacity: 0.6; cursor: wait; }
+@media (max-width: 480px) {
+#lumina-chat {
+right: 10px; width: calc(100% - 20px); max-width: none;
+}
+#lumina-abrir { right: 10px; bottom: 15px; }
+}
