@@ -1,13 +1,13 @@
 
 const firebaseConfig = {
-apiKey: "SUA_CHAVE_FIREBASE",
-authDomain: "SEU_PROJETO.firebaseapp.com",
-projectId: "SEU_PROJETO",
-storageBucket: "SEU_PROJETO.firebasestorage.app",
-messagingSenderId: "SEU_IDENTIFICADOR",
-appId: "SEU_APP_ID"
+apiKey: "AIzaSyDcUabEmPEdE9iKKuZpkP6BkM0-ojziyOc",
+    authDomain: "luminaorn-913bc.firebaseapp.com",
+    projectId: "luminaorn-913bc",
+    storageBucket: "luminaorn-913bc.firebasestorage.app",
+    messagingSenderId: "585295093540",
+    appId: "1:585295093540:web:8e3306c8604ddb40e7ddb1"
 };
-const chaveRecaptcha = "SUA_CHAVE_DE_SITE_RECAPTCHA";
+const chaveRecaptcha = "6Lfay0IuAAAAAEuo0we7a-b1GFyzbddU_H0m0EZM";
 let conversa;
 let carregado = false;
 let appCheck;
